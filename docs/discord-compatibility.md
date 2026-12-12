@@ -912,7 +912,9 @@ statements in the historical voice/screen-sharing notes below.
 Received camera and stream video previously ignored the sender's orientation, so phone video
 arrived sideways or upside down. The receiver now reads an RFC 8285 one-byte element as
 `urn:3gpp:video-orientation` (CVO) and turns each decoded picture clockwise by its R1R0
-quarter turns. The camera (C) and flip (F) bits are ignored, as in libwebrtc. Element
+quarter turns. The camera (C) and flip (F) bits are ignored, as in libwebrtc, which
+never emits F. Ignoring it therefore only matters if a Discord sender sets it, in which
+case front-camera video renders mirrored instead of flipped. Element
 ID 4 is a community-documented native mapping, live-confirmed for one phone sender, and
 still unofficial. The
 [community native extension table](https://docs.discord.food/topics/voice-connections)

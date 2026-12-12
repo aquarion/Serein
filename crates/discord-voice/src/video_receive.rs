@@ -2232,6 +2232,37 @@ mod tests {
 		assert_eq!(reached.rotation, 0);
 	}
 	#[test]
+	fn expired_hole_releases_its_turn_and_a_late_tag_cannot_restore_the_old_one() {
+		let mut receivers = Receivers::default();
+		receivers.announce(7, 700).unwrap();
+		let first = receivers
+			.push_timed(700, 1, 1000, true, Some(90), &[0x41, 1])
+			.unwrap();
+		assert_eq!(first.rotation, 90);
+		// Sequence 3 turns back to upright but waits behind missing sequence 2.
+		assert!(
+			receivers
+				.push_timed(700, 3, 2000, true, Some(0), &[0x41, 3])
+				.is_none()
+		);
+		// Expiring the hole releases sequence 3 (into a lost assembler) and its turn.
+		assert!(
+			receivers
+				.pop_timed_at(Instant::now() + Duration::from_secs(1))
+				.is_none()
+		);
+		// The late original cannot restore the pre-expiry turn.
+		assert!(
+			receivers
+				.push_timed(700, 2, 1000, true, Some(90), &[0x41, 2])
+				.is_none()
+		);
+		let recovered = receivers
+			.push_timed(700, 4, 3000, true, None, &[0x65, 4])
+			.unwrap();
+		assert_eq!(recovered.rotation, 0);
+	}
+	#[test]
 	fn empty_keepalives_between_fragments_preserve_the_picture_and_reference_chain() {
 		let mut receivers = Receivers::default();
 		receivers.announce(7, 700).unwrap();
