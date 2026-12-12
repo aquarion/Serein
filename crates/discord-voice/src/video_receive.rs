@@ -1326,6 +1326,10 @@ impl Worker {
 			Ok(Some(picture)) => picture,
 			Ok(None) => return,
 			Err(DecodeError::Busy) => {
+				if !hardware && let Ok(mut timing) = decoder.timing.lock() {
+					// Software never accepted this input, so no picture will consume its entry.
+					let _ = timing.take(serial);
+				}
 				// The retry budget expired: keep the decoder and its hardware path,
 				// and skip predictions until the requested keyframe arrives.
 				counters.stale.fetch_add(1, Ordering::Relaxed);
