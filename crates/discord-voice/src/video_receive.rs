@@ -2251,6 +2251,7 @@ mod tests {
 				.pop_timed_at(Instant::now() + Duration::from_secs(1))
 				.is_none()
 		);
+		assert_eq!(receivers.stats.repair_expired, 1);
 		// The late original cannot restore the pre-expiry turn.
 		assert!(
 			receivers

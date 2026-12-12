@@ -915,12 +915,12 @@ arrived sideways or upside down. The receiver now reads an RFC 8285 one-byte ele
 quarter turns. The camera (C) and flip (F) bits are ignored, as in libwebrtc, which
 never emits F. Ignoring it therefore only matters if a Discord sender sets it, in which
 case front-camera video renders mirrored instead of flipped. Element
-ID 4 is a community-documented native mapping, live-confirmed for one phone sender, and
-still unofficial. The
+ID 4 is a community-documented native mapping and still unofficial. The
 [community native extension table](https://docs.discord.food/topics/voice-connections)
 lists 4 as CVO beside ID 5 (transport-wide sequence) and ID 9 (speaking), which Serein
 already relies on. The Yapfast and discord-native-voice clients reportedly use the same ID.
-Serein has no packet capture of it. WebRTC sessions number extensions from their SDP
+An owner-run call showed one phone sender's video upright, but Serein has no packet
+capture of it. WebRTC sessions number extensions from their SDP
 instead: that table's example maps CVO to 13. This native ID does not apply there.
 
 Only authenticated extension bytes are read. Zero bytes are padding. Following RFC 8285,
