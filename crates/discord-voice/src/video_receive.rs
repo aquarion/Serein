@@ -2245,12 +2245,12 @@ mod tests {
 				.push_timed(700, 3, 2000, true, Some(0), &[0x41, 3])
 				.is_none()
 		);
-		// Expiring the hole releases sequence 3 (into a lost assembler) and its turn.
-		assert!(
-			receivers
-				.pop_timed_at(Instant::now() + Duration::from_secs(1))
-				.is_none()
-		);
+		// Expiring the hole releases sequence 3 and its turn. The picture is still
+		// returned (flagged lost for keyframe recovery), carrying the new turn.
+		let released = receivers
+			.pop_timed_at(Instant::now() + Duration::from_secs(1))
+			.unwrap();
+		assert_eq!(released.rotation, 0);
 		assert_eq!(receivers.stats.repair_expired, 1);
 		// The late original cannot restore the pre-expiry turn.
 		assert!(
